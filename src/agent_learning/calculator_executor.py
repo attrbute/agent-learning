@@ -8,12 +8,12 @@ class CalculateArgs(TypedDict):
     operation: Literal["add", "subtract", "multiply", "divide"]
 
 
-ResultT_co = TypeVar("ResultT_co", covariant=True)
+ResultT = TypeVar("ResultT", covariant=True)
 
 
 @dataclass(frozen=True, slots=True)
-class ToolSuccess(Generic[ResultT_co]):
-    content: ResultT_co
+class ToolSuccess(Generic[ResultT]):
+    content: ResultT
     status: Literal["success"] = "success"
 
 
@@ -23,22 +23,22 @@ class ToolError:
     status: Literal["error"] = "error"
 
 
-ArgsT_contra = TypeVar("ArgsT_contra", contravariant=True)
+ArgsT = TypeVar("ArgsT", contravariant=True)
 
 
-class Tool(Protocol[ArgsT_contra, ResultT_co]):
+class Tool(Protocol[ArgsT, ResultT]):
     name: str
 
     def run(
         self,
-        args: ArgsT_contra,
-    ) -> ToolSuccess[ResultT_co] | ToolError: ...
+        args: ArgsT,
+    ) -> ToolSuccess[ResultT] | ToolError: ...
 
 
 def execute(
-    tool: Tool[ArgsT_contra, ResultT_co],
-    args: ArgsT_contra,
-) -> ToolSuccess[ResultT_co] | ToolError:
+    tool: Tool[ArgsT, ResultT],
+    args: ArgsT,
+) -> ToolSuccess[ResultT] | ToolError:
     return tool.run(args)
 
 

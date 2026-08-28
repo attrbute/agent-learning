@@ -13,3 +13,16 @@ def test_tool() -> None:
     )
     assert result.status == "success"
     assert result.content == 8.0
+
+
+def test_calculator_divide_by_zero() -> None:
+    args: CalculateArgs = {
+        "left": 8,
+        "right": 0,
+        "operation": "divide",
+    }
+
+    result = execute(CalculatorTool(), args)
+
+    assert result.status == "error"
+    assert result.error == "Division by zero"
